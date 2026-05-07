@@ -61,7 +61,7 @@ https://[evinai].github.io/[Togay_Tunca_CV_0625]/
 
 ## 🔧 Local Development
 
-To run locally:
+To run the landing page locally:
 
 1. Clone the repository
 2. Open `index.html` in your browser
@@ -70,6 +70,69 @@ To run locally:
    python -m http.server 8000
    # Then visit http://localhost:8000
    ```
+
+---
+
+## 📄 Generating PDF Files (`cv_to_pdf_converter.py`)
+
+Use this script to convert the HTML CVs into PDF files using **WeasyPrint**.
+
+### Prerequisites
+
+- Python 3.12 or higher
+- A virtual environment is recommended
+
+### Step 1: Create and Activate a Virtual Environment
+
+```bash
+python -m venv .venv
+source .venv/bin/activate        # Linux / macOS
+# .venv\Scripts\activate         # Windows
+```
+
+### Step 2: Install Dependencies
+
+Using `pyproject.toml` (recommended):
+```bash
+pip install .
+```
+
+Or using the requirements file:
+```bash
+pip install -r requirements_dev2.txt
+```
+
+### Step 3: Run the Converter
+
+**Generate the English CV PDF (default):**
+```bash
+python cv_to_pdf_converter.py
+```
+Output: `Togay_Tunca_CV_WeasyPrint_v3.pdf`
+
+**Generate the Turkish CV PDF:**
+```bash
+python cv_to_pdf_converter.py --turkish
+```
+Output: `Togay_Tunca_CV_Turkish_WeasyPrint_v3.pdf`
+
+**Pass an HTML file directly:**
+```bash
+python cv_to_pdf_converter.py cv_word_english_v3.html
+python cv_to_pdf_converter.py cv_word_turkish_v3.html
+```
+
+### Step 4: Find the Output
+
+The generated PDF files are saved in the same directory as the script:
+```
+Togay_Tunca_CV_WeasyPrint_v3.pdf
+Togay_Tunca_CV_Turkish_WeasyPrint_v3.pdf
+```
+
+### Optional: Custom CSS
+
+Place a `pdf_styles.css` file in the same directory to apply additional styles during PDF generation. The converter detects and applies it automatically if present.
 
 ## 📱 Features Overview
 
